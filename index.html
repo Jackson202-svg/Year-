@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Countdown & GitHub Auth</title>
+    <style>
+        :root {
+            --bg: #0d1117;
+            --card: #161b22;
+            --text: #c9d1d9;
+            --accent: #58a6ff;
+            --btn: #238636;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            text-align: center;
+            background: var(--card);
+            padding: 2.5rem;
+            border-radius: 12px;
+            border: 1px solid #30363d;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            max-width: 500px;
+        }
+        .countdown {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+        .box {
+            background: #21262d;
+            padding: 15px 5px;
+            border-radius: 8px;
+        }
+        .box span {
+            display: block;
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+        .box label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            opacity: 0.7;
+        }
+        button {
+            background-color: var(--btn);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        button:hover { background-color: #2ea043; }
+        #user-profile { margin-top: 15px; display: none; align-items: center; justify-content: center; gap: 10px; }
+        #user-profile img { width: 30px; border-radius: 50%; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Countdown to 2027</h2>
+        
+        <div class="countdown">
+            <div class="box"><span id="days">00</span><label>Days</label></div>
+            <div class="box"><span id="hours">00</span><label>Hours</label></div>
+            <div class="box"><span id="mins">00</span><label>Mins</label></div>
+            <div class="box"><span id="secs">00</span><label>Secs</label></div>
+        </div>
+
+        <button id="login-btn">Login with GitHub to Save Progress</button>
+        
+        <div id="user-profile">
+            <img id="user-avatar" src="" alt="avatar">
+            <span id="user-name"></span>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAuth, signInWithPopup, GithubAuthProvider, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+        // 1. PASTE YOUR FIREBASE CONFIG HERE
+        const firebaseConfig
